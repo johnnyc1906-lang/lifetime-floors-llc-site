@@ -1,0 +1,171 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifetime Floors LLC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f0f4f8, #c9d6e3);
+            color: #333;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            height: 3px;
+            width: 30px;
+            background-color: #333;
+            margin: 4px 0;
+        }
+
+        .hero {
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: white;
+            text-align: center;
+        }
+
+        .section {
+            padding: 50px 20px;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-active {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Lifetime Floors LLC</h1>
+        <nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <div id="nav-links">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#hours">Hours</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <h2>Your Local Flooring Experts</h2>
+        <p>Transform your space with beautiful flooring solutions.</p>
+        <a href="tel:+12034826634" style="color: white; font-weight: bold;">Call Now</a>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Lifetime%20Floors%20LLC%203%20Little%20Egypt%20Rd%2C%20West%20Redding%2C%20CT%2006896%2C%20USA" target="_blank" style="color: white; text-decoration: underline;">Get Directions</a></p>
+    </section>
+
+    <section class="section" id="about">
+        <h3>About Us</h3>
+        <p>Lifetime Floors LLC specializes in high-quality flooring solutions, providing excellent craftsmanship and customer service. We strive to ensure that every project meets your unique needs.</p>
+    </section>
+
+    <section class="section" id="services">
+        <h3>Our Services</h3>
+        <ul>
+            <li>Hardwood Flooring</li>
+            <li>Laminate Flooring</li>
+            <li>Tile Installation</li>
+            <li>Carpet Sales and Installation</li>
+        </ul>
+    </section>
+
+    <section class="section" id="hours">
+        <h3>Business Hours</h3>
+        <p>Monday - Friday: 9 AM - 5 PM</p>
+        <p>Saturday: 10 AM - 4 PM</p>
+        <p>Sunday: Closed</p>
+    </section>
+
+    <section class="section" id="contact">
+        <h3>Contact Us</h3>
+        <p>Address: 3 Little Egypt Rd, West Redding, CT 06896, USA</p>
+        <p>Phone: <a href="tel:+12034826634">(203) 482-6634</a></p>
+        <p>Rating: 5/5 (1 review)</p>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2023 Lifetime Floors LLC. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('nav-links');
+            if (navLinks.classList.contains('nav-active')) {
+                navLinks.classList.remove('nav-active');
+            } else {
+                navLinks.classList.add('nav-active');
+            }
+        }
+    </script>
+<script>
+(function(){document.addEventListener('click',function(e){
+  var el=e.target.closest('a'); if(!el)return;
+  var href=el.getAttribute('href');
+  if(href&&href.startsWith('#')&&href.length>1){
+    e.preventDefault();
+    var t=document.getElementById(href.slice(1));
+    if(t)t.scrollIntoView({behavior:'smooth'});
+  }
+},true);})();
+</script>
+</body>
+
+</html>
+```
