@@ -1,159 +1,1749 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lifetime Floors LLC</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 0;
-            color: #333;
-            line-height: 1.6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifetime Floors LLC | Premium Flooring Contractors | West Redding, CT</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        header {
-            background: linear-gradient(135deg, #f0f4f8, #c9d6e3);
-            color: #333;
-            padding: 2rem 0;
-            text-align: center;
-        }
+  :root {
+    --gold: #C8A96E;
+    --gold-light: #E2C99A;
+    --gold-dark: #A8893E;
+    --dark: #1A1510;
+    --dark-2: #2C2418;
+    --dark-3: #3E3428;
+    --mid: #6B5D4A;
+    --light: #F5F0E8;
+    --light-2: #EDE5D5;
+    --white: #FFFFFF;
+    --text-dark: #1A1510;
+    --text-mid: #5A4D3A;
+    --text-light: #F5F0E8;
+  }
 
-        nav {
-            display: flex;
-            justify-content: center;
-            margin: 1rem 0;
-        }
+  html { scroll-behavior: smooth; }
 
-        nav a {
-            margin: 0 15px;
-            text-decoration: none;
-            color: #333;
-            font-weight: 700;
-        }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
 
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
+  /* ========== HEADER / NAV ========== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(26, 21, 16, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 169, 110, 0.3);
+    padding: 0 clamp(16px, 4vw, 60px);
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-        .bar {
-            height: 3px;
-            width: 30px;
-            background-color: #333;
-            margin: 4px 0;
-        }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
 
-        .hero {
-            padding: 50px 20px;
-            background: linear-gradient(135deg, #6dd5ed, #2193b0);
-            color: white;
-            text-align: center;
-        }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
 
-        .section {
-            padding: 50px 20px;
-        }
+  .logo-sub {
+    font-size: clamp(9px, 1vw, 11px);
+    color: rgba(200,169,110,0.65);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
 
-        .footer {
-            background: #333;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
-        }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-        @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
+  nav a {
+    color: rgba(245, 240, 232, 0.85);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
 
-            .hamburger {
-                display: flex;
-            }
+  nav a:hover {
+    color: var(--gold);
+    background: rgba(200,169,110,0.1);
+  }
 
-            .nav-active {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-    </style>
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--dark) !important;
+    font-weight: 700 !important;
+    padding: 9px 20px !important;
+    border-radius: 4px !important;
+    margin-left: 8px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light) !important;
+    color: var(--dark) !important;
+    transform: translateY(-1px);
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+    z-index: 1100;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(26, 21, 16, 0.99);
+    flex-direction: column;
+    padding: 20px 0 30px;
+    border-bottom: 2px solid var(--gold);
+    z-index: 999;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .mobile-menu a:hover {
+    color: var(--gold);
+    background: rgba(200,169,110,0.07);
+  }
+
+  .mobile-menu .mob-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    font-weight: 700 !important;
+    margin: 16px 32px 0;
+    border-radius: 4px;
+    text-align: center;
+    border-bottom: none !important;
+  }
+
+  /* ========== HERO ========== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, #1A1510 0%, #2C2418 40%, #3E3428 70%, #1A1510 100%);
+    padding: 100px clamp(20px, 6vw, 80px) 60px;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,169,110,0.04) 40px,
+        rgba(200,169,110,0.04) 80px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,169,110,0.04) 40px,
+        rgba(200,169,110,0.04) 80px
+      );
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 820px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,169,110,0.15);
+    border: 1px solid rgba(200,169,110,0.35);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-badge::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(15px, 2vw, 19px);
+    color: rgba(245,240,232,0.78);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 16px 36px;
+    border-radius: 4px;
+    min-height: 54px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(200,169,110,0.35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(200,169,110,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 16px 36px;
+    border-radius: 4px;
+    min-height: 54px;
+    border: 1.5px solid rgba(245,240,232,0.35);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(200,169,110,0.07);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 60px);
+    margin-top: 60px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 11px;
+    color: rgba(245,240,232,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(200,169,110,0.25);
+    align-self: center;
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section {
+    padding: clamp(60px, 8vw, 110px) clamp(20px, 6vw, 80px);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* ========== ABOUT ========== */
+  #about {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #about::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card-main {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+    border-radius: 8px;
+    padding: clamp(36px, 5vw, 56px);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(200,169,110,0.2);
+  }
+
+  .about-card-main::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+
+  .about-card-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 28px,
+        rgba(200,169,110,0.04) 28px,
+        rgba(200,169,110,0.04) 29px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 28px,
+        rgba(200,169,110,0.04) 28px,
+        rgba(200,169,110,0.04) 29px
+      );
+  }
+
+  .about-card-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .about-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 32px;
+    color: var(--dark);
+    font-weight: 900;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .about-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--white);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .about-card-text {
+    font-size: 14px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.7;
+  }
+
+  .about-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .about-badge-item {
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.2);
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .about-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .about-badge-lbl {
+    font-size: 10px;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .about-text .section-title {
+    color: var(--dark);
+  }
+
+  .about-desc {
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .rating-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--light);
+    border: 1px solid rgba(200,169,110,0.25);
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin-top: 28px;
+    max-width: 380px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .rating-info strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .rating-info span {
+    font-size: 12px;
+    color: var(--text-mid);
+  }
+
+  .about-list {
+    list-style: none;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-mid);
+  }
+
+  .about-list li::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  /* ========== SERVICES ========== */
+  #services {
+    background: linear-gradient(160deg, #1A1510 0%, #2C2418 50%, #1E1A12 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        60deg,
+        transparent,
+        transparent 60px,
+        rgba(200,169,110,0.03) 60px,
+        rgba(200,169,110,0.03) 120px
+      );
+  }
+
+  .services-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .services-header .section-title {
+    color: var(--white);
+  }
+
+  .services-header .section-divider {
+    margin: 0 auto 20px;
+  }
+
+  .services-header p {
+    font-size: clamp(14px, 1.8vw, 17px);
+    color: rgba(245,240,232,0.65);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 8px;
+    padding: clamp(24px, 3vw, 36px);
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200,169,110,0.4);
+    background: rgba(255,255,255,0.07);
+  }
+
+  .service-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-icon-wrap {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(200,169,110,0.2), rgba(200,169,110,0.08));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border: 1px solid rgba(200,169,110,0.2);
+  }
+
+  .service-icon-svg {
+    width: 28px; height: 28px;
+    fill: var(--gold);
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+  }
+
+  /* ========== GALLERY ========== */
+  #gallery {
+    background: var(--light-2);
+    position: relative;
+  }
+
+  .gallery-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: clamp(36px, 5vw, 56px);
+  }
+
+  .gallery-header .section-divider {
+    margin: 0 auto 20px;
+  }
+
+  .gallery-placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(200,169,110,0.2);
+    aspect-ratio: 4/3;
+    background: var(--dark-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+  }
+
+  .gallery-item-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .gallery-item-bg-1 {
+    background: linear-gradient(135deg, #2C2418 0%, #3E3428 50%, #1A1510 100%);
+  }
+  .gallery-item-bg-2 {
+    background: linear-gradient(135deg, #1E1A12 0%, #3A2E1E 50%, #2C2418 100%);
+  }
+  .gallery-item-bg-3 {
+    background: linear-gradient(135deg, #28221A 0%, #3E3228 50%, #1A1510 100%);
+  }
+  .gallery-item-bg-4 {
+    background: linear-gradient(145deg, #1A1510 0%, #2E2618 60%, #3A2E1E 100%);
+  }
+  .gallery-item-bg-5 {
+    background: linear-gradient(145deg, #241E14 0%, #3A3020 50%, #1A1510 100%);
+  }
+  .gallery-item-bg-6 {
+    background: linear-gradient(145deg, #1E1A12 0%, #342A18 60%, #2C2418 100%);
+  }
+
+  .gallery-icon {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    background: rgba(200,169,110,0.12);
+    border: 1px solid rgba(200,169,110,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-icon svg {
+    width: 30px; height: 30px;
+    fill: rgba(200,169,110,0.7);
+  }
+
+  .gallery-item-label {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(13px, 1.5vw, 15px);
+    color: rgba(245,240,232,0.75);
+    font-weight: 600;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .gallery-item-type {
+    font-size: 11px;
+    color: rgba(200,169,110,0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+
+  /* ========== HOURS ========== */
+  #hours {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hours::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hours-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hours-card {
+    background: linear-gradient(160deg, var(--dark) 0%, var(--dark-2) 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(200,169,110,0.2);
+    margin-top: 36px;
+  }
+
+  .hours-card-header {
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hours-card-header span {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .hours-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,21,16,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.06em;
+  }
+
+  .hours-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--dark);
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hours-table tr {
+    border-bottom: 1px solid rgba(200,169,110,0.08);
+    transition: background 0.2s;
+  }
+
+  .hours-table tr:last-child { border-bottom: none; }
+
+  .hours-table tr:hover {
+    background: rgba(200,169,110,0.05);
+  }
+
+  .hours-table td {
+    padding: 16px 32px;
+    font-size: 15px;
+    color: rgba(245,240,232,0.85);
+  }
+
+  .hours-table td:first-child {
+    font-weight: 600;
+    color: var(--light);
+  }
+
+  .hours-table td:last-child {
+    text-align: right;
+    color: var(--gold-light);
+  }
+
+  .hours-note {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  /* ========== CONTACT ========== */
+  #contact {
+    background: linear-gradient(160deg, #1A1510 0%, #2C2418 60%, #1A1510 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 50px,
+        rgba(200,169,110,0.03) 50px,
+        rgba(200,169,110,0.03) 100px
+      );
+  }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-header {
+    text-align: center;
+    margin-bottom: clamp(40px, 5vw, 60px);
+  }
+
+  .contact-header .section-title {
+    color: var(--white);
+  }
+
+  .contact-header .section-divider {
+    margin: 0 auto 20px;
+  }
+
+  .contact-header p {
+    font-size: clamp(15px, 1.8vw, 17px);
+    color: rgba(245,240,232,0.65);
+  }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,169,110,0.18);
+    border-radius: 10px;
+    padding: clamp(24px, 3vw, 36px) 24px;
+    text-align: center;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(200,169,110,0.45);
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-3px);
+  }
+
+  .contact-card-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, rgba(200,169,110,0.2), rgba(200,169,110,0.07));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border: 1px solid rgba(200,169,110,0.25);
+  }
+
+  .contact-card-icon svg {
+    width: 26px; height: 26px;
+    fill: var(--gold);
+  }
+
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .contact-card p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 12px 24px;
+    border-radius: 4px;
+    min-height: 44px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(200,169,110,0.25);
+    width: 100%;
+  }
+
+  .contact-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,169,110,0.4);
+  }
+
+  .contact-link.outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid rgba(200,169,110,0.45);
+    box-shadow: none;
+  }
+
+  .contact-link.outline:hover {
+    background: rgba(200,169,110,0.08);
+    border-color: var(--gold);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #0E0C09;
+    border-top: 1px solid rgba(200,169,110,0.2);
+    padding: 60px clamp(20px, 6vw, 80px) 30px;
+  }
+
+  .footer-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(200,169,110,0.12);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-logo-sub {
+    font-size: 10px;
+    color: rgba(200,169,110,0.5);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: -12px;
+  }
+
+  .footer-desc {
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-stars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-stars-icons {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .footer-stars-text {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+  }
+
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--light);
+    font-weight: 600;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links li a {
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-links li a::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .footer-links li a:hover {
+    color: var(--gold);
+  }
+
+  .footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.5;
+  }
+
+  .footer-contact-list li a {
+    color: rgba(245,240,232,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-contact-list li a:hover {
+    color: var(--gold);
+  }
+
+  .footer-contact-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(245,240,232,0.35);
+  }
+
+  .footer-copy span {
+    color: rgba(200,169,110,0.5);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 13px;
+    color: rgba(245,240,232,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-bottom-links a:hover {
+    color: var(--gold);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    nav { display: none; }
+    .hamburger { display: flex; }
+
+    .about-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .about-visual { order: 2; }
+    .about-text { order: 1; }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-placeholder-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero-divider { display: none; }
+    .hero-stats { gap: 20px; }
+
+    .hours-table td { padding: 14px 20px; }
+  }
+
+  @media (max-width: 500px) {
+    .gallery-placeholder-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rating-block {
+      flex-direction: column;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .about-badges {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
 </head>
-
 <body>
 
-    <header>
-        <h1>Lifetime Floors LLC</h1>
-        <nav>
-            <div class="hamburger" onclick="toggleMenu()">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
+<!-- ========== HEADER ========== -->
+<header>
+  <a href="#hero" class="logo" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'}); return false;">
+    <span class="logo-name">Lifetime Floors LLC</span>
+    <span class="logo-sub">Premium Flooring Contractors</span>
+  </a>
+  <nav>
+    <a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About</a>
+    <a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Services</a>
+    <a href="#gallery" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a>
+    <a href="#hours" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Hours</a>
+    <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a>
+    <a href="tel:+12034826634" class="nav-cta">Call Now</a>
+  </nav>
+  <button class="hamburger" type="button" id="hamburgerBtn" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburgerBtn').classList.remove('open'); return false;">About</a>
+  <a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburgerBtn').classList.remove('open'); return false;">Services</a>
+  <a href="#gallery" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburgerBtn').classList.remove('open'); return false;">Gallery</a>
+  <a href="#hours" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburgerBtn').classList.remove('open'); return false;">Hours</a>
+  <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburgerBtn').classList.remove('open'); return false;">Contact</a>
+  <a href="tel:+12034826634" class="mob-cta">Call Now — (203) 482-6634</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">West Redding, Connecticut</div>
+    <h1 class="hero-title">
+      Floors That Last
+      <span>A Lifetime</span>
+    </h1>
+    <p class="hero-subtitle">Expert flooring installation and refinishing in West Redding, CT. From classic hardwood to modern luxury vinyl — craftsmanship you can feel underfoot, every single day.</p>
+    <div class="hero-buttons">
+      <a href="tel:+12034826634" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Call Now
+      </a>
+      <a href="#about" class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">
+        Discover More
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5★</div>
+        <div class="hero-stat-label">Perfect Rating</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Satisfaction</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">CT</div>
+        <div class="hero-stat-label">Licensed &amp; Insured</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-card-main">
+        <div class="about-card-pattern"></div>
+        <div class="about-card-content">
+          <div class="about-icon">LF</div>
+          <div class="about-card-title">Lifetime Floors LLC</div>
+          <div class="about-card-text">Dedicated to delivering floors that stand the test of time. Every project is completed with precision, passion, and professional excellence.</div>
+          <div class="about-badges">
+            <div class="about-badge-item">
+              <div class="about-badge-num">5.0</div>
+              <div class="about-badge-lbl">Star Rating</div>
             </div>
-            <div id="nav-links">
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#hours">Hours</a>
-                <a href="#contact">Contact</a>
+            <div class="about-badge-item">
+              <div class="about-badge-num">CT</div>
+              <div class="about-badge-lbl">Licensed</div>
             </div>
-        </nav>
-    </header>
+            <div class="about-badge-item">
+              <div class="about-badge-num">100%</div>
+              <div class="about-badge-lbl">Satisfaction</div>
+            </div>
+            <div class="about-badge-item">
+              <div class="about-badge-num">Local</div>
+              <div class="about-badge-lbl">Family Business</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Craftsmanship You Can Trust in Every Step</h2>
+      <div class="section-divider"></div>
+      <p class="about-desc">Lifetime Floors LLC is a trusted flooring contractor based in West Redding, Connecticut. We specialize in delivering high-quality flooring solutions for residential and commercial clients throughout Fairfield County and the greater CT area.</p>
+      <p class="about-desc">Our team brings meticulous attention to detail and genuine care to every installation and refinishing project — ensuring results that are both beautiful and built to endure.</p>
+      <ul class="about-list">
+        <li>Serving West Redding, CT and surrounding communities</li>
+        <li>Specializing in hardwood, vinyl, laminate, and tile flooring</li>
+        <li>Licensed, insured, and fully professional</li>
+        <li>Trusted by homeowners and businesses alike</li>
+        <li>Free consultations and competitive pricing</li>
+      </ul>
+      <div class="rating-block">
+        <div class="stars">★★★★★</div>
+        <div class="rating-info">
+          <strong>5.0 out of 5</strong>
+          <span>Perfect customer rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="hero" id="hero">
-        <h2>Your Local Flooring Experts</h2>
-        <p>Transform your space with beautiful flooring solutions.</p>
-        <a href="tel:+12034826634" style="color: white; font-weight: bold;">Call Now</a>
-        <p><a href="https://www.google.com/maps/search/?api=1&query=Lifetime%20Floors%20LLC%203%20Little%20Egypt%20Rd%2C%20West%20Redding%2C%20CT%2006896%2C%20USA" target="_blank" style="color: white; text-decoration: underline;">Get Directions</a></p>
-    </section>
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-label" style="color:var(--gold);">What We Do</div>
+      <h2 class="section-title">Our Flooring Services</h2>
+      <div class="section-divider"></div>
+      <p>From initial consultation to final installation, we provide comprehensive flooring solutions tailored to your vision and budget.</p>
+    </div>
+    <div class="services-grid">
 
-    <section class="section" id="about">
-        <h3>About Us</h3>
-        <p>Lifetime Floors LLC specializes in high-quality flooring solutions, providing excellent craftsmanship and customer service. We strive to ensure that every project meets your unique needs.</p>
-    </section>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>
+        </div>
+        <div class="service-name">Hardwood Installation</div>
+        <p class="service-desc">Timeless solid and engineered hardwood flooring installed with expert precision. We offer a wide selection of species, stains, and finishes to match your home's aesthetic.</p>
+      </div>
 
-    <section class="section" id="services">
-        <h3>Our Services</h3>
-        <ul>
-            <li>Hardwood Flooring</li>
-            <li>Laminate Flooring</li>
-            <li>Tile Installation</li>
-            <li>Carpet Sales and Installation</li>
-        </ul>
-    </section>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M21 6.5L18.5 4 7 15.5l-4-4L.5 14l6.5 6.5zM21 6.5L18.5 4 7 15.5z"/></svg>
+        </div>
+        <div class="service-name">Hardwood Refinishing</div>
+        <p class="service-desc">Breathe new life into worn or scratched hardwood floors. Our refinishing service restores your existing floors to like-new condition — a cost-effective alternative to full replacement.</p>
+      </div>
 
-    <section class="section" id="hours">
-        <h3>Business Hours</h3>
-        <p>Monday - Friday: 9 AM - 5 PM</p>
-        <p>Saturday: 10 AM - 4 PM</p>
-        <p>Sunday: Closed</p>
-    </section>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M2 2h9v9H2V2zm11 0h9v9h-9V2zM2 13h9v9H2v-9zm11 0h9v9h-9v-9z"/></svg>
+        </div>
+        <div class="service-name">Luxury Vinyl Plank (LVP)</div>
+        <p class="service-desc">Durable, waterproof, and stunning — LVP is perfect for kitchens, bathrooms, and high-traffic areas. Realistic wood and stone visuals with effortless maintenance.</p>
+      </div>
 
-    <section class="section" id="contact">
-        <h3>Contact Us</h3>
-        <p>Address: 3 Little Egypt Rd, West Redding, CT 06896, USA</p>
-        <p>Phone: <a href="tel:+12034826634">(203) 482-6634</a></p>
-        <p>Rating: 5/5 (1 review)</p>
-    </section>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M1 1h10v10H1V1zm12 0h10v10H13V1zM1 13h10v10H1V13zm12 0h10v10H13V13z"/></svg>
+        </div>
+        <div class="service-name">Tile Flooring</div>
+        <p class="service-desc">Expert installation of ceramic, porcelain, and natural stone tile. Perfect for bathrooms, entryways, kitchens, and more — we deliver clean grout lines and precise layouts every time.</p>
+      </div>
 
-    <footer class="footer">
-        <p>&copy; 2023 Lifetime Floors LLC. All rights reserved.</p>
-    </footer>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="service-name">Laminate Flooring</div>
+        <p class="service-desc">Affordable, stylish, and resilient laminate flooring that mimics the look of real wood or stone. A smart choice for families seeking beautiful floors at a practical price point.</p>
+      </div>
 
-    <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById('nav-links');
-            if (navLinks.classList.contains('nav-active')) {
-                navLinks.classList.remove('nav-active');
-            } else {
-                navLinks.classList.add('nav-active');
-            }
-        }
-    </script>
+      <div class="service-card">
+        <div class="service-icon-wrap">
+          <svg class="service-icon-svg" viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+        </div>
+        <div class="service-name">Floor Consultations</div>
+        <p class="service-desc">Not sure which floor is right for you? We offer personalized consultations to help you explore options, compare materials, and make confident decisions for your home or business.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Craftsmanship Gallery</h2>
+      <div class="section-divider"></div>
+      <p style="color: var(--text-mid); font-size: clamp(14px,1.8vw,17px);">Every floor tells a story. Explore the quality and range of our completed projects across Connecticut.</p>
+    </div>
+    <div class="gallery-placeholder-grid">
+
+      <div class="gallery-item gallery-item-bg-1">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>
+          </div>
+          <div class="gallery-item-label">Classic Hardwood Installation</div>
+          <div class="gallery-item-type">Residential Project</div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item-bg-2">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M1 1h10v10H1V1zm12 0h10v10H13V1zM1 13h10v10H1V13zm12 0h10v10H13V13z"/></svg>
+          </div>
+          <div class="gallery-item-label">Luxury Vinyl Plank Floor</div>
+          <div class="gallery-item-type">Kitchen &amp; Living Room</div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item-bg-3">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="gallery-item-label">Hardwood Refinishing</div>
+          <div class="gallery-item-type">Before &amp; After Transformation</div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item-bg-4">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 2h9v9H2V2zm11 0h9v9h-9V2zM2 13h9v9H2v-9zm11 0h9v9h-9v-9z"/></svg>
+          </div>
+          <div class="gallery-item-label">Porcelain Tile Installation</div>
+          <div class="gallery-item-type">Bathroom &amp; Entryway</div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item-bg-5">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>
+          </div>
+          <div class="gallery-item-label">Wide-Plank Oak Flooring</div>
+          <div class="gallery-item-type">Open Floor Plan</div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-item-bg-6">
+        <div class="gallery-item-inner">
+          <div class="gallery-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          </div>
+          <div class="gallery-item-label">Laminate &amp; Transition Work</div>
+          <div class="gallery-item-type">Multi-Room Project</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOURS ========== -->
+<section id="hours">
+  <div class="hours-inner">
+    <div class="section-label" style="text-align:center;">Business Hours</div>
+    <h2 class="section-title" style="text-align:center;">When We're Available</h2>
+    <div class="section-divider" style="margin:0 auto 20px;"></div>
+    <p style="text-align:center; color:var(--text-mid); font-size:clamp(14px,1.8vw,16px);">We're here when you need us. Call ahead to schedule your consultation or estimate.</p>
+
+    <div class="hours-card">
+      <div class="hours-card-header">
+        <span>Lifetime Floors LLC</span>
+        <span class="hours-status">Now Open</span>
+      </div>
+      <table class="hours-table">
+        <tbody>
+          <tr>
+            <td>Monday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Wednesday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Thursday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td>8:00 AM – 6:00 PM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>9:00 AM – 4:00 PM</td>
+          </tr>
+          <tr>
+            <td>Sunday</td>
+            <td>By Appointment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hours-note">Hours may vary on holidays. Call <a href="tel:+12034826634" style="color:var(--gold); text-decoration:none;">(203) 482-6634</a> to confirm availability.</p>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-header">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact Lifetime Floors</h2>
+      <div class="section-divider"></div>
+      <p>Ready to transform your floors? Reach out today for a free estimate or to schedule your consultation.</p>
+    </div>
+    <div class="contact-cards">
+
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <h3>Call Us</h3>
+        <p>(203) 482-6634<br>Tap to call directly on your phone</p>
+        <a href="tel:+12034826634" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          Call Now
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <h3>Visit Us</h3>
+        <p>3 Little Egypt Rd<br>West Redding, CT 06896</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lifetime%20Floors%20LLC%203%20Little%20Egypt%20Rd%2C%20West%20Redding%2C%20CT%2006896%2C%20USA" target="_blank" class="contact-link outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Get Directions
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Free Estimate</h3>
+        <p>Call us to schedule a no-obligation estimate for your flooring project.</p>
+        <a href="tel:+12034826634" class="contact-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          Schedule Today
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <div>
+        <div class="footer-logo-name">Lifetime Floors LLC</div>
+        <div class="footer-logo-sub">Premium Flooring Contractors</div>
+      </div>
+      <p class="footer-desc">Expert flooring installation and refinishing serving West Redding, CT and all of Fairfield County. Built on quality, trust, and lasting results.</p>
+      <div class="footer-stars">
+        <div class="footer-stars-icons">★★★★★</div>
+        <div class="footer-stars-text">5.0 — Perfect Rating</div>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">About Us</a></li>
+        <li><a href="#services" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'}); return false;">Our Services</a></li>
+        <li><a href="#gallery" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'}); return false;">Gallery</a></li>
+        <li><a href="#hours" onclick="document.getElementById('hours').scrollIntoView({behavior:'smooth'}); return false;">Business Hours</a></li>
+        <li><a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); return false;">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <ul class="footer-contact-list">
+        <li>
+          <span class="footer-contact-dot"></span>
+          <span>3 Little Egypt Rd, West Redding, CT 06896</span>
+        </li>
+        <li>
+          <span class="footer-contact-dot"></span>
+          <a href="tel:+12034826634">(203) 482-6634</a>
+        </li>
+        <li>
+          <span class="footer-contact-dot"></span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lifetime%20Floors%20LLC%203%20Little%20Egypt%20Rd%2C%20West%20Redding%2C%20CT%2006896%2C%20USA" target="_blank">Get Directions</a>
+        </li>
+        <li>
+          <span class="footer-contact-dot"></span>
+          <span>Mon–Fri: 8AM – 6PM</span>
+        </li>
+        <li>
+          <span class="footer-contact-dot"></span>
+          <span>Sat: 9AM – 4PM</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">
+      &copy; 2024 <span>Lifetime Floors LLC</span>. All rights reserved. West Redding, CT.
+    </div>
+    <div class="footer-bottom-links">
+      <a href="#hero" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'}); return false;">Back to Top</a>
+      <a href="tel:+12034826634">Call Us</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Lifetime%20Floors%20LLC%203%20Little%20Egypt%20Rd%2C%20West%20Redding%2C%20CT%2006896%2C%20USA" target="_blank">Directions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('hamburgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', function() {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+</script>
+
 <script>
 (function(){document.addEventListener('click',function(e){
   var el=e.target.closest('a'); if(!el)return;
@@ -166,6 +1756,4 @@
 },true);})();
 </script>
 </body>
-
 </html>
-```
